@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+  <defs>
+    <!-- Background badge gradients -->
+    <radialGradient id="bgGrad" cx="35%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f4fbff"/>
+      <stop offset="100%" stop-color="#e6f4ff"/>
+    </radialGradient>
+
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2aa8ff"/>
+      <stop offset="60%" stop-color="#0b67c2"/>
+      <stop offset="100%" stop-color="#063a74"/>
+    </linearGradient>
+
+    <!-- A gradient -->
+    <linearGradient id="aGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b3c8e"/>
+      <stop offset="55%" stop-color="#0b67c2"/>
+      <stop offset="100%" stop-color="#053a73"/>
+    </linearGradient>
+
+    <!-- Wave gradient -->
+    <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6fe0ff"/>
+      <stop offset="40%" stop-color="#2aa8ff"/>
+      <stop offset="100%" stop-color="#0b67c2"/>
+    </linearGradient>
+
+    <!-- Gloss highlight -->
+    <linearGradient id="glossGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Soft shadow -->
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#062041" flood-opacity="0.22"/>
+    </filter>
+
+    <!-- Inner shadow for badge depth -->
+    <filter id="innerShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feOffset dx="0" dy="2"/>
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="blur" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="inner"/>
+      <feColorMatrix in="inner" type="matrix"
+        values="0 0 0 0 0.02
+                0 0 0 0 0.10
+                0 0 0 0 0.20
+                0 0 0 0.35 0"/>
+      <feComposite in2="SourceGraphic" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Badge -->
+  <g filter="url(#softShadow)">
+    <circle cx="110" cy="110" r="92" fill="url(#bgGrad)" stroke="url(#ringGrad)" stroke-width="10"/>
+    <circle cx="110" cy="110" r="86" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+    <circle cx="110" cy="110" r="92" fill="transparent" filter="url(#innerShadow)"/>
+  </g>
+
+  <!-- Gloss highlight overlay -->
+  <path d="M40 85 C55 40, 115 25, 165 48 C182 55, 193 70, 196 92
+           C176 86, 150 84, 124 86 C88 89, 62 96, 40 110 Z"
+        fill="url(#glossGrad)" opacity="0.9"/>
+
+  <!-- Big A (slightly stylized with a triangle cut) -->
+  <g>
+    <text x="110" y="142" text-anchor="middle"
+          font-family="Poppins, Arial, sans-serif"
+          font-size="122"
+          font-weight="900"
+          fill="url(#aGrad)">
+      A
+    </text>
+
+    <!-- Small “cut” triangle to mimic the label A -->
+    <path d="M110 72 L126 102 L94 102 Z" fill="#eaf6ff" opacity="0.95"/>
+  </g>
+
+  <!-- Wave swoosh -->
+  <path d="M42 124
+           C 70 100, 100 108, 126 122
+           C 150 135, 176 146, 198 124"
+        fill="none"
+        stroke="url(#waveGrad)"
+        stroke-width="14"
+        stroke-linecap="round"
+        opacity="0.95"/>
+
+  <!-- Small wave highlight -->
+  <path d="M48 122
+           C 76 104, 102 112, 126 124
+           C 150 137, 174 144, 192 126"
+        fill="none"
+        stroke="#b9f1ff"
+        stroke-width="5"
+        stroke-linecap="round"
+        opacity="0.75"/>
+
+  <!-- “Aye” script feel -->
+  <g transform="translate(0,2)">
+    <text x="130" y="135" text-anchor="middle"
+          font-family="Brush Script MT, Segoe Script, cursive"
+          font-size="54"
+          fill="#0b67c2"
+          opacity="0.95">ye</text>
+
+    <!-- subtle outline for readability -->
+    <text x="130" y="135" text-anchor="middle"
+          font-family="Brush Script MT, Segoe Script, cursive"
+          font-size="54"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="3"
+          opacity="0.65">ye</text>
+  </g>
+
+  <!-- Splash dots -->
+  <g fill="#2aa8ff" opacity="0.35">
+    <circle cx="120" cy="150" r="2.6"/>
+    <circle cx="132" cy="156" r="1.9"/>
+    <circle cx="145" cy="150" r="1.7"/>
+    <circle cx="155" cy="142" r="1.6"/>
+    <circle cx="98" cy="154" r="1.4"/>
+  </g>
+</svg>
